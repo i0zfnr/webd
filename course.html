@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses | SmartLearn</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-dark: #3a0ca3;
+      --secondary: #4cc9f0;
+      --accent: #f72585;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4bb543;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      --gradient-secondary: linear-gradient(135deg, var(--secondary), #4895ef);
+      --shadow: 0 10px 30px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95) !important;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      padding: 15px 0;
+      transition: var(--transition);
+    }
+    
+    .navbar.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .navbar-brand {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+    }
+    
+    .navbar-brand i {
+      margin-right: 10px;
+      font-size: 1.5rem;
+    }
+    
+    .nav-link {
+      font-weight: 500;
+      position: relative;
+      margin: 0 8px;
+      transition: var(--transition);
+      color: #475569 !important;
+    }
+    
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background: var(--gradient);
+      transition: var(--transition);
+    }
+    
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .btn-primary-custom {
+      background: var(--gradient);
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+    
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+      color: white;
+    }
+    
+    /* Page Header */
+    .page-header {
+      background: var(--gradient);
+      color: white;
+      padding: 80px 0 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      top: -150px;
+      right: -150px;
+    }
+    
+    .page-header::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      bottom: -100px;
+      left: -100px;
+    }
+    
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+    
+    .page-subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      max-width: 600px;
+    }
+    
+    /* Cards */
+    .card {
+      border-radius: 15px;
+      transition: var(--transition);
+      border: none;
+      overflow: hidden;
+      height: 100%;
+      box-shadow: var(--shadow);
+      background: white;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .card-icon {
+      font-size: 2rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+    
+    .card-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+    }
+    
+    /* Course Page Specific */
+    .course-card {
+      border-radius: 15px;
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      background: white;
+    }
+    
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .course-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+    
+    .course-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .course-content {
+      padding: 20px;
+    }
+    
+    .course-title {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+    
+    .instructor {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    
+    .instructor-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+    }
+    
+    .instructor-name {
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
+    }
+    
+    .rating {
+      color: var(--warning);
+      margin-bottom: 15px;
+    }
+    
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+    
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 15px;
+    }
+    
+    .course-price {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    
+    .category-badge {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .web-dev { background: rgba(67, 97, 238, 0.1); color: var(--primary); }
+    .data-science { background: rgba(76, 201, 240, 0.1); color: var(--secondary); }
+    .digital-marketing { background: rgba(247, 37, 133, 0.1); color: var(--accent); }
+    .design { background: rgba(255, 193, 7, 0.1); color: #d4a017; }
+    .business { background: rgba(75, 181, 67, 0.1); color: var(--success); }
+    
+    /* Feedback Page Specific */
+    .feedback-card {
+      padding: 30px;
+    }
+    
+    .star-rating {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+    
+    .star {
+      font-size: 1.5rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .star.active {
+      color: var(--warning);
+    }
+    
+    .star:hover {
+      color: var(--warning);
+    }
+    
+    .form-control, .form-select {
+      border-radius: 10px;
+      padding: 12px 15px;
+      border: 1px solid #e2e8f0;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus, .form-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    
+    .testimonial-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      height: 100%;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      color: #475569;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+    
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 15px;
+    }
+    
+    .testimonial-name {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+    
+    .testimonial-role {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    
+    /* Login Page Specific */
+    .login-container {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
+    }
+    
+    .login-card {
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-width: 450px;
+      width: 100%;
+    }
+    
+    .login-header {
+      background: var(--gradient);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    
+    .login-body {
+      padding: 30px;
+    }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+    }
+    
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    
+    .divider span {
+      padding: 0 15px;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    
+    .social-login {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .social-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: white;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .social-btn:hover {
+      background: #f8fafc;
+      transform: translateY(-2px);
+    }
+    
+    .form-check-input:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 0 20px;
+      margin-top: 50px;
+    }
+    
+    .footer-logo {
+      font-weight: 800;
+      font-size: 1.8rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    
+    .footer-about {
+      margin-bottom: 30px;
+      color: #cbd5e1;
+    }
+    
+    .footer-links h5 {
+      color: white;
+      margin-bottom: 25px;
+      font-weight: 700;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-links h5::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 3px;
+      background: var(--gradient);
+      bottom: 0;
+      left: 0;
+      border-radius: 3px;
+    }
+    
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: var(--secondary);
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: white;
+      transition: var(--transition);
+    }
+    
+    .social-icons a:hover {
+      background: var(--gradient);
+      transform: translateY(-5px);
+    }
+    
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 25px;
+      margin-top: 50px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+    
+    /* Animations */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .social-login {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-graduation-cap"></i>SmartLearn
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="notes.html">Notes</a></li>
+          <li class="nav-item"><a class="nav-link" href="quiz.html">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link active" href="course.html">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Login</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="page-title">Explore Our Courses</h1>
+          <p class="page-subtitle">Discover expert-led courses designed to help you master new skills and advance your career.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Search courses...">
+            <button class="btn btn-light" type="button"><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Content -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-12">
+          <h2 class="mb-4">Featured Courses</h2>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="btn btn-outline-primary active">All Categories</button>
+            <button class="btn btn-outline-primary">Web Development</button>
+            <button class="btn btn-outline-primary">Data Science</button>
+            <button class="btn btn-outline-primary">Digital Marketing</button>
+            <button class="btn btn-outline-primary">Design</button>
+            <button class="btn btn-outline-primary">Business</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Web Development" class="course-img">
+              <span class="course-badge">Bestseller</span>
+            </div>
+            <div class="course-content">
+              <span class="category-badge web-dev">Web Development</span>
+              <h5 class="course-title">Full Stack Web Development</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">Alex Johnson</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1">4.7 (2,134)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Master HTML, CSS, JavaScript, React, Node.js and build real-world projects.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 48 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Intermediate</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$89.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Data Science" class="course-img">
+              <span class="course-badge">Trending</span>
+            </div>
+            <div class="course-content">
+              <span class="category-badge data-science">Data Science</span>
+              <h5 class="course-title">Data Science & Machine Learning</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">Sarah Chen</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="ms-1">4.9 (1,876)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Learn Python, Pandas, NumPy, Scikit-learn and build ML models from scratch.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 60 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Advanced</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$119.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1415&q=80" alt="Digital Marketing" class="course-img">
+              <span class="course-badge">New</span>
+            </div>
+            <div class="course-content">
+              <span class="category-badge digital-marketing">Digital Marketing</span>
+              <h5 class="course-title">Digital Marketing Mastery</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">Michael Rodriguez</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1">4.5 (1,542)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Master SEO, social media marketing, Google Ads, and analytics tools.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 36 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Beginner</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$69.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80" alt="UI/UX Design" class="course-img">
+            </div>
+            <div class="course-content">
+              <span class="category-badge design">Design</span>
+              <h5 class="course-title">UI/UX Design Principles</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">Emma Wilson</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1">4.6 (1,234)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Learn the fundamentals of user interface and user experience design.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 42 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Intermediate</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$79.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Business" class="course-img">
+            </div>
+            <div class="course-content">
+              <span class="category-badge business">Business</span>
+              <h5 class="course-title">Business Strategy & Management</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">David Thompson</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="ms-1">4.4 (987)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Develop strategic thinking and management skills for business success.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 40 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Intermediate</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$89.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6 mb-4">
+          <div class="course-card fade-in">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80" alt="Mobile Development" class="course-img">
+              <span class="course-badge">Popular</span>
+            </div>
+            <div class="course-content">
+              <span class="category-badge web-dev">Web Development</span>
+              <h5 class="course-title">Mobile App Development</h5>
+              
+              <div class="instructor">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Instructor" class="instructor-img">
+                <div>
+                  <div class="instructor-name">Lisa Park</div>
+                  <div class="rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="ms-1">4.7 (1,654)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <p class="card-text">Build cross-platform mobile applications using React Native and Flutter.</p>
+              
+              <div class="course-meta">
+                <span><i class="far fa-clock me-1"></i> 52 hours</span>
+                <span><i class="fas fa-signal me-1"></i> Advanced</span>
+              </div>
+              
+              <div class="course-footer">
+                <div class="course-price">$99.99</div>
+                <a href="#" class="btn btn-primary-custom btn-sm">Enroll Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-4">
+        <a href="#" class="btn btn-primary-custom">Load More Courses</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-5 bg-primary text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h3 class="mb-3">Ready to Start Learning?</h3>
+          <p class="mb-0">Join thousands of students who have transformed their careers with SmartLearn.</p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a href="signup.html" class="btn btn-light">Get Started Today</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-5">
+          <div class="footer-logo">
+            <i class="fas fa-graduation-cap me-2"></i>SmartLearn
+          </div>
+          <p class="footer-about">Empowering learners worldwide with accessible, high-quality education resources and personalized learning pathways.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-4 mb-5">
+          <div class="footer-links">
+            <h5>Quick Links</h5>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="course.html">Courses</a></li>
+              <li><a href="notes.html">Notes</a></li>
+              <li><a href="quiz.html">Quiz</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 mb-5">
+          <div class="footer-links">
+            <h5>Resources</h5>
+            <ul>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="tutorials.html">Tutorials</a></li>
+              <li><a href="webinars.html">Webinars</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-lg-3 col-md-4 mb-5">
+          <div class="footer-links">
+            <h5>Contact Us</h5>
+            <ul>
+              <li><a href="mailto:info@smartlearn.com">info@smartlearn.com</a></li>
+              <li><a href="tel:+15551234567">+1 (555) 123-4567</a></li>
+              <li><a href="#">123 Education St, Learn City</a></li>
+              <li><a href="#">Mon-Fri: 9AM-6PM</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>© 2025 SmartLearn | Designed with ❤️ by Team WebTech</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Fade in animation on scroll
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeInObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    fadeElements.forEach(element => {
+      fadeInObserver.observe(element);
+    });
+
+    // Set active nav link
+    document.querySelectorAll('.nav-link').forEach(link => {
+      if (link.getAttribute('href') === 'course.html') {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
